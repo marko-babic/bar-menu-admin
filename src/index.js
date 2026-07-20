@@ -5,6 +5,7 @@ import {
   RouterProvider,
 } from "react-router-dom";
 
+import 'bulma/css/bulma.min.css';
 import './main.css';
 import CategoryIndex from './Indexes/CategoryIndex';
 import ItemsIndex from './Indexes/ItemsIndex';

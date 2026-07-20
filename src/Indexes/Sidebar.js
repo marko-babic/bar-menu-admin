@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import React, { useState } from 'react';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -21,27 +21,23 @@ const Sidebar = () => {
 
   function getButtonClass(locale) {
     if (locale === currentUserLocale) {
-      return 'button button-primary';
+      return 'button is-link is-small is-fullwidth';
     }
 
-    return 'button button-inactive';
+    return 'button is-light is-small is-fullwidth';
+  }
+
+  function getNavLinkClass({ isActive }) {
+    return isActive ? 'button is-link is-fullwidth' : 'button is-light is-fullwidth';
   }
 
   return (
     <div className="sidebar-content">
       <div className="sidebar-links">
-        <p>
-          <Link to="/food">{t('navigation.food')}</Link>
-        </p>
-        <p>
-          <Link to="/drinks">{t('navigation.drinks')}</Link>
-        </p>
-        <p>
-          <Link to="/preview">{t('navigation.preview')}</Link>
-        </p>
-        <p>
-          <Link to="/publish">{t('navigation.publish')}</Link>
-        </p>
+        <NavLink className={getNavLinkClass} to="/food">{t('navigation.food')}</NavLink>
+        <NavLink className={getNavLinkClass} to="/drinks">{t('navigation.drinks')}</NavLink>
+        <NavLink className={getNavLinkClass} to="/preview">{t('navigation.preview')}</NavLink>
+        <NavLink className={getNavLinkClass} to="/publish">{t('navigation.publish')}</NavLink>
         <ToastContainer autoClose={1000} position="top-right" />
       </div>
       <div className="sidebar-language">

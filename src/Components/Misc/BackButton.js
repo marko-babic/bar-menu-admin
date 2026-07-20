@@ -6,7 +6,7 @@ function BackButton() {
   const { t } = useTranslation();
 
   return (
-    <button className="button button-secondary" onClick={(e) => navigate(-1)}>
+    <button className="button is-light" onClick={(e) => navigate(-1)}>
       {t('navigation.back')}
     </button>
   );

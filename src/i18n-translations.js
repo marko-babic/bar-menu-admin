@@ -34,6 +34,10 @@
                 responses: {
                     success: 'Saved!',
                     error: 'Error occured while saving!',
+                },
+                home: {
+                    title: 'Menu Builder',
+                    subtitle: 'Select a section from the sidebar to get started.',
                 }
             }
         },
@@ -68,6 +72,10 @@
                     price: 'Cena',
                     food: 'Hrana',
                     drinks: 'Pijača',
+                },
+                home: {
+                    title: 'Urejevalnik menija',
+                    subtitle: 'Izberite razdelek v stranski vrstici za začetek.',
                 }
             }
         }

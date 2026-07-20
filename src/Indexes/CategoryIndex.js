@@ -5,16 +5,18 @@ import Client from '../Infrastructure/Http/Client';
 import Defaults from '../Helpers/Defaults';
 import Misc from '../Helpers/Misc.js';
 import LocaleList from '../Components/Misc/LocaleList.js';
-import { Link } from 'react-router-dom';
 import Sidebar from './Sidebar.js';
 import { toast } from 'react-toastify';
 import { useTranslation } from 'react-i18next';
+import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy, arrayMove } from '@dnd-kit/sortable';
 
 const CategoryIndex = (props) => {
   const [categories, setCategories] = useState([]);
   const [activeItem, setActiveItem] = useState(null);
   const [activeLocale, setActiveLocale] = useState(Defaults().locale());
   const { t } = useTranslation();
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }));
 
   const filterCategories = useCallback((data) => {
     return data.filter((item) => {
@@ -74,6 +76,34 @@ const CategoryIndex = (props) => {
     }
   }
 
+  const handleDragEnd = async (event) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+    const sorted = Misc.sortItems(categories);
+    const oldIndex = sorted.findIndex((category) => category.id === active.id);
+    const newIndex = sorted.findIndex((category) => category.id === over.id);
+    const reordered = arrayMove(sorted, oldIndex, newIndex).map((category, index) => ({ ...category, index }));
+
+    const changed = reordered.filter((category) => {
+      const original = categories.find((c) => c.id === category.id);
+      return original.index !== category.index;
+    });
+
+    setCategories(reordered);
+    if (activeItem) {
+      const updatedActive = reordered.find((category) => category.id === activeItem.id);
+      if (updatedActive) setActiveItem(updatedActive);
+    }
+
+    try {
+      await Promise.all(changed.map((category) => Client.patchCategory(category)));
+      toast.success(t('responses.success'), {});
+    } catch (error) {
+      toast.error(t('responses.error'), {});
+    }
+  };
+
   return (
     <>
       <aside className="sidebar">
@@ -81,21 +111,18 @@ const CategoryIndex = (props) => {
       </aside>
       <main className="main-content">
         <div className="main-header">
-          <button className="button button-inactive" onClick={addNewCategoryElement}>
+          <button className="button is-primary" onClick={addNewCategoryElement}>
             + {t('actions.add_category')}
           </button>
-          {activeItem ? (
-            <button className="button button-inactive">
-              <Link to={'/categories/' + activeItem.id}>{t('actions.view_category')}</Link>
-            </button>
-          ) : (
-            ''
-          )}
         </div>
         <div className="main-row">
           <div className="main-left">
             <div className="main-left-items">
-              <CategoriesList setActiveItem={setActiveItem} items={Misc.sortItems(categories)} category={props.category} activeItem={activeItem} />
+              <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+                <SortableContext items={Misc.sortItems(categories).map((category) => category.id)} strategy={verticalListSortingStrategy}>
+                  <CategoriesList setActiveItem={setActiveItem} items={Misc.sortItems(categories)} category={props.category} activeItem={activeItem} />
+                </SortableContext>
+              </DndContext>
             </div>
           </div>
           <div className="main-right">

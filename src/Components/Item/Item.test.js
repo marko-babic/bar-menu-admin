@@ -7,6 +7,7 @@ describe('Item component', () => {
     const setActiveItemMock = jest.fn();
     const item = {
       id: 1,
+      show: true,
       translations: {
         sl: {
           name: 'Item 1'
@@ -35,6 +36,7 @@ describe('Item component', () => {
     const setActiveItemMock = jest.fn();
     const item = {
       id: 1,
+      show: true,
       translations: {
         sl: {
           name: 'Item 1'
@@ -55,5 +57,30 @@ describe('Item component', () => {
 
     expect(itemDiv).toHaveClass('button');
     expect(itemDiv).not.toHaveClass('button-inactive');
+  });
+
+  it('should have the danger className when show is false', () => {
+    const setActiveItemMock = jest.fn();
+    const item = {
+      id: 1,
+      show: false,
+      translations: {
+        sl: {
+          name: 'Item 1'
+        }
+      }
+    };
+
+    const { container } = render(
+      <Item
+        setActiveItem={setActiveItemMock}
+        item={item}
+        active={item.id}
+      />
+    );
+
+    const itemDiv = container.firstChild;
+
+    expect(itemDiv).toHaveClass('is-danger');
   });
 });

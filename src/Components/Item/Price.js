@@ -9,9 +9,11 @@ const Price = (props) => {
   };
 
   return (
-    <div>
-      <label className="input-label" htmlFor={'price' + (props.index + 1)}> {t('labels.price')} {props.index + 1}</label>
-      <input type="text" id={'price' + (props.index + 1)} onChange={handlePriceChange} value={props.item.price} className="input-field" /> <br />
+    <div className="field">
+      <label className="label" htmlFor={'price' + (props.index + 1)}> {t('labels.price')} {props.index + 1}</label>
+      <div className="control">
+        <input type="text" id={'price' + (props.index + 1)} onChange={handlePriceChange} value={props.item.price} className="input" />
+      </div>
     </div>
   );
 };
