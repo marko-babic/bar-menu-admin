@@ -22,11 +22,8 @@ const PublishIndex = () => {
         <Sidebar />
       </aside>
       <main className="main-content">
-        <div className="main-header" style={{ textAlign: 'center' }}>
-          <button className="button button-inactive" onClick={publish}>{t('actions.publish_menu')}</button>
-        </div>
-        <div className="main-row">
-
+        <div className="box has-text-centered">
+          <button className="button is-primary is-medium" onClick={publish}>{t('actions.publish_menu')}</button>
         </div>
       </main>
     </>

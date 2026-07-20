@@ -11,19 +11,20 @@ const Quantity = (props) => {
   const index = props.index + 1;
 
   return (
-    <div>
-      <label className="input-label" htmlFor={`quantity${index}`}>
+    <div className="field">
+      <label className="label" htmlFor={`quantity${index}`}>
       {t('labels.quantity')} {index}
       </label>
-      <input
-        name={`quantity${index}`}
-        type="text"
-        id={`quantity${index}`}
-        onChange={handleQuantityChange}
-        value={props.item.quantity}
-        className="input-field"
-      />{' '}
-      <br />
+      <div className="control">
+        <input
+          name={`quantity${index}`}
+          type="text"
+          id={`quantity${index}`}
+          onChange={handleQuantityChange}
+          value={props.item.quantity}
+          className="input"
+        />
+      </div>
     </div>
   );
 };

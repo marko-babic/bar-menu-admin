@@ -56,27 +56,33 @@ const ActiveCategory = (props) => {
   }
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center' }}>
+    <div className="is-flex is-justify-content-center">
       <form onSubmit={handleSubmit}>
-        <div>
-          <label className="input-label" htmlFor="position">{t('labels.position')}</label>
-          <input type="number" id="position" onChange={handleIndexChange} value={item.index} className="input-field" />
+        <div className="field">
+          <label className="label" htmlFor="position">{t('labels.position')}</label>
+          <div className="control">
+            <input type="number" id="position" onChange={handleIndexChange} value={item.index} className="input" />
+          </div>
         </div>
-        <div>
-          <label className="input-label" htmlFor="name">{t('labels.name')}</label>
-          <input type="text" id="name" onChange={handleNameChange} value={item.translations[props.locale].name} className="input-field" />
+        <div className="field">
+          <label className="label" htmlFor="name">{t('labels.name')}</label>
+          <div className="control">
+            <input type="text" id="name" onChange={handleNameChange} value={item.translations[props.locale].name} className="input" />
+          </div>
         </div>
-        <div>
-          <label className="input-label" htmlFor="style">{t('labels.style')}</label>
-          <input type="text" id="style" onChange={handleStyleChange} value={item.style} className="input-field" />
+        <div className="field">
+          <label className="label" htmlFor="style">{t('labels.style')}</label>
+          <div className="control">
+            <input type="text" id="style" onChange={handleStyleChange} value={item.style} className="input" />
+          </div>
         </div>
-        <div>
-          <label className="input-label" htmlFor="show">{t('labels.show')}</label>
-          <input type="checkbox" id="show" onChange={handleShowChange} checked={item.show} className="input-field" />
+        <div className="field">
+          <label className="label" htmlFor="show">{t('labels.show')}</label>
+          <input type="checkbox" id="show" onChange={handleShowChange} checked={item.show} className="checkbox" />
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button className="button" type='submit'> {t('actions.save')} </button>
+        <div className="field is-flex is-justify-content-center">
+          <button className="button is-primary" type='submit'> {t('actions.save')} </button>
         </div>
       </form>
     </div>

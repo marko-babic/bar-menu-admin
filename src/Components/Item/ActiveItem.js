@@ -68,43 +68,53 @@ const ActiveItem = (props) => {
   }
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center' }}>
+    <div className="is-flex is-justify-content-center">
         <form onSubmit={handleSubmit}>
-          <div>
-            <label className="input-label" htmlFor="index">{t('labels.position')}</label>
-            <input type="number" id="index" onChange={handleIndexChange} value={item.index} className="input-field" />
+          <div className="field">
+            <label className="label" htmlFor="index">{t('labels.position')}</label>
+            <div className="control">
+              <input type="number" id="index" onChange={handleIndexChange} value={item.index} className="input" />
+            </div>
           </div>
-          <div>
-            <label className="input-label" htmlFor="subcategory">{t('labels.subcategory')}</label>
-            <input type="number" id="subcategory" onChange={handleSubcategoryChange} value={item.subcategoryId} className="input-field" />
+          <div className="field">
+            <label className="label" htmlFor="subcategory">{t('labels.subcategory')}</label>
+            <div className="control">
+              <input type="number" id="subcategory" onChange={handleSubcategoryChange} value={item.subcategoryId} className="input" />
+            </div>
           </div>
-          <div>
-            <label className="input-label" htmlFor="name">{t('labels.name')}</label>
-            <input type="text" id="name" onChange={handleNameChange} value={item.translations[props.locale].name} className="input-field" />
+          <div className="field">
+            <label className="label" htmlFor="name">{t('labels.name')}</label>
+            <div className="control">
+              <input type="text" id="name" onChange={handleNameChange} value={item.translations[props.locale].name} className="input" />
+            </div>
           </div>
-          <div>
-            <label className="input-label" htmlFor="description">{t('labels.description')}</label>
-            <input type="text" id="description" onChange={handleDescriptionChange} value={item.translations[props.locale].description} className="input-field" />
+          <div className="field">
+            <label className="label" htmlFor="description">{t('labels.description')}</label>
+            <div className="control">
+              <input type="text" id="description" onChange={handleDescriptionChange} value={item.translations[props.locale].description} className="input" />
+            </div>
           </div>
-          <div>
-            <label className="input-label" htmlFor="mini_description">{t('labels.mini_description')}</label>
-            <input type="text" id="mini_description" onChange={handledescriptionMiniChange} value={item.translations[props.locale].descriptionMini} className="input-field" />
+          <div className="field">
+            <label className="label" htmlFor="mini_description">{t('labels.mini_description')}</label>
+            <div className="control">
+              <input type="text" id="mini_description" onChange={handledescriptionMiniChange} value={item.translations[props.locale].descriptionMini} className="input" />
+            </div>
           </div>
-          <div>
-            <label className="input-label" htmlFor="show">{t('labels.show')}</label>
-            <input type="checkbox" id="show" onChange={handleShowChange} checked={item.show} className="input-field" />
+          <div className="field">
+            <label className="label" htmlFor="show">{t('labels.show')}</label>
+            <input type="checkbox" id="show" onChange={handleShowChange} checked={item.show} className="checkbox" />
           </div>
           {
             item.pricesAndQuantities.map((item, index) => {
               return [<Quantity updateItem={handlePriceOrQuantiyChange} item={item} key={item.id + 'quantity'} index={index} />, <Price updateItem={handlePriceOrQuantiyChange} item={item} key={item.id + 'price'} index={index} />]
             })
           }
-          <div>
-            <button className="button" onClick={props.addNewQuantity}>{t('actions.add_quantity')}</button>
+          <div className="field">
+            <button className="button is-light" onClick={props.addNewQuantity}>{t('actions.add_quantity')}</button>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <button className="button" type='submit'> {t('actions.save')} </button>
+          <div className="field is-flex is-justify-content-center">
+            <button className="button is-primary" type='submit'> {t('actions.save')} </button>
           </div>
         </form>
     </div>

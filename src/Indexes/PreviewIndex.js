@@ -13,11 +13,11 @@ const PreviewIndex = () => {
   }
 
   function getLanguageButtonStyle(lang) {
-    return language === lang ? 'button button-inactive' : 'button button-secondary';
+    return language === lang ? 'button is-link' : 'button is-light';
   }
 
   function getCategoryButtonStyle(cat) {
-    return category === cat ? 'button button-inactive' : 'button button-secondary';
+    return category === cat ? 'button is-link' : 'button is-light';
   }
 
   return (
@@ -26,22 +26,28 @@ const PreviewIndex = () => {
         <Sidebar />
       </aside>
       <main className="main-content">
-        <div className="main-header" style={{ textAlign: 'center' }}>
-          <button className={getLanguageButtonStyle('en')} onClick={() => setLanguage('en')}>
-            EN
-          </button>
-          <button className={getLanguageButtonStyle('sl')} onClick={() => setLanguage('sl')}>
-            SL
-          </button>
-          <button className={getCategoryButtonStyle('food')} onClick={() => setCategory('food')}>
-          {t('labels.food')}
-          </button>
-          <button className={getCategoryButtonStyle('drinks')} onClick={() => setCategory('drinks')}>
-          {t('labels.drinks')}
-          </button>
+        <div className="main-header" style={{ justifyContent: 'center' }}>
+          <div className="buttons has-addons">
+            <button className={getLanguageButtonStyle('en')} onClick={() => setLanguage('en')}>
+              EN
+            </button>
+            <button className={getLanguageButtonStyle('sl')} onClick={() => setLanguage('sl')}>
+              SL
+            </button>
+          </div>
+          <div className="buttons has-addons">
+            <button className={getCategoryButtonStyle('food')} onClick={() => setCategory('food')}>
+            {t('labels.food')}
+            </button>
+            <button className={getCategoryButtonStyle('drinks')} onClick={() => setCategory('drinks')}>
+            {t('labels.drinks')}
+            </button>
+          </div>
         </div>
         <div className="main-row" style={{ justifyContent: 'center' }}>
-          <iframe title="Menu preview" width="780px" height="1200px" src={getUrl()} />
+          <div className="box">
+            <iframe title="Menu preview" width="780px" height="1200px" src={getUrl()} />
+          </div>
         </div>
       </main>
     </>

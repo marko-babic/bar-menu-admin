@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import CategoriesList from './CategoriesList';
 
 describe('CategoriesList', () => {
@@ -13,7 +14,9 @@ describe('CategoriesList', () => {
     const setActiveItem = jest.fn();
 
     render(
-      <CategoriesList items={items} activeItem={activeItem} setActiveItem={setActiveItem} />
+      <MemoryRouter>
+        <CategoriesList items={items} activeItem={activeItem} setActiveItem={setActiveItem} />
+      </MemoryRouter>
     );
 
     items.forEach((item) => {
